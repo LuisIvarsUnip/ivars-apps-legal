@@ -26,11 +26,9 @@
   <h2>1. What Data the App Accesses</h2>
   <p>The App reads the following data from your Atlassian instance to provide its functionality:</p>
   <ul>
-    <li>Jira issues returned by your searches (summary, status, priority, assignee, labels, due dates, issue type)</li>
-    <li>JQL query results you run in the app</li>
-    <li>Jira project metadata (project key, name)</li>
-    <li>Current user identity (display name), used for the app UI</li>
-    <li>App configuration you save (for example saved queries, column layouts or per-project settings), stored in Atlassian Forge Storage (KVS)</li>
+    <li>Jira issues: issue key, status, priority, fix versions, project</li>
+    <li>The list of priorities in your Jira site</li>
+    <li>The project's releases (name, dates, released or archived state, and Jira's issue counts per release)</li>
   </ul>
 
   <h2>2. How Data is Processed</h2>
@@ -47,7 +45,7 @@
   <h2>3. Data Storage</h2>
   <p>The App stores the following in <strong>Atlassian Forge Storage (KVS)</strong>, which is hosted and encrypted by Atlassian within your tenant's infrastructure:</p>
   <ul>
-    <li>App configuration you save (for example saved queries, column layouts or per-project settings)</li>
+    <li>What you save in the app: checklist, status thresholds</li>
     <li>A per-user usage record that operates the App's in-app review prompt and measures adoption: your Atlassian account ID together with action counts, the dates of use and the prompt's state (shown, snoozed, reviewed). It holds no names, email addresses or issue content.</li>
   </ul>
   <p>Beyond the items above, no issue data or report content is stored: the data used to render the App's views is read live from Jira on each request.</p>
@@ -65,7 +63,7 @@
   <h2>7. GDPR Compliance</h2>
   <p>We act as a <strong>Data Processor</strong> under the General Data Protection Regulation (GDPR). Atlassian acts as the infrastructure provider. Your organization remains the Data Controller.</p>
   <ul>
-    <li>The App processes personal data only as necessary to provide its functionality (display names, assignee information)</li>
+    <li>The App processes personal data only as necessary to provide its functionality (the account ID of the person using it)</li>
     <li>The only personal data the App stores is the per-user usage record described in section 3 (your Atlassian account ID with usage counts and dates); it is deleted together with the App</li>
     <li>Data subject access requests (DSAR) should be directed to your Atlassian site administrator; uninstalling the App deletes all data it stored</li>
   </ul>

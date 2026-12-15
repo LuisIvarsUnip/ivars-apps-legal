@@ -31,27 +31,67 @@
   <h1>Release Planner - Roadmap &amp; Readiness Checklist for Jira</h1>
   <p class="meta">User Guide &amp; Documentation</p>
 
-  <p>Release Planner - Roadmap &amp; Readiness Checklist for Jira helps your team get more out of Jira.</p>
-  <nav class="toc"><a href="#getting-started">Getting Started</a> <a href="#features">Features</a> <a href="#permissions">Permissions and data</a> <a href="#support">Support</a></nav>
+  <p>Release Planner is for release managers, product owners and team leads who need to know if a Jira release is ready to ship. It reads the fix versions you already have and shows them on one project page.</p>
+  <nav class="toc"><a href="#getting-started">Getting Started</a> <a href="#features">Features</a> <a href="#faq">FAQ</a> <a href="#permissions">Permissions and data</a> <a href="#support">Support</a></nav>
 
   <h2 id="getting-started">Getting Started</h2>
   <div class="step"><strong>1. Install the app</strong><br>A Jira administrator installs Release Planner - Roadmap &amp; Readiness Checklist for Jira from the Atlassian Marketplace (Apps, Explore more apps). It runs on Atlassian Forge: there is nothing to host or configure outside Jira.</div>
   <div class="step"><strong>2. Find it in Jira</strong><br>Open a Jira project and select Release Planner in the project's navigation (under Apps).</div>
-  <div class="step"><strong>3. Start using it</strong><br>The app builds its views from your live Jira data, using your own Jira permissions.</div>
+  <div class="step"><strong>3.</strong> In Releases, see the date, status and issue counts of each fix version</div>
+  <div class="step"><strong>4.</strong> In Readiness, read percent, blockers and status, then set your thresholds</div>
+  <div class="step"><strong>5.</strong> In Checklist, choose a release, mark each gate as done and select Save checklist</div>
+  <div class="step"><strong>6.</strong> In Roadmap, see what ships next and what is overdue</div>
 
-  <h2 id="features">Features</h2>
-  <ul>
+  <h2 id="overview">Overview</h2>
+  <p>Release Planner adds one page to your Jira project with five tabs. Releases lists every fix version with its date, status and issue counts. Readiness shows percent resolved, open blockers and a red, amber or green status based on the thresholds of the project. Checklist keeps five release gates for each version. Roadmap puts upcoming releases in date order with the days remaining. Export gives you the plan as CSV text to copy into a spreadsheet.</p>
+  <p>There is nothing to migrate or set up: the app reads the fix versions already in the project.</p>
 
-  </ul>
+  <h2 id="features">Key Features</h2>
+  <h3>See which releases are ready to ship</h3>
+  <p>Every fix version in one sortable table: readiness percent, resolved and total issues, open blockers and a red, amber or green status. You set the thresholds. Counts come straight from Jira.</p>
+
+  <h3>Clear every gate before you ship</h3>
+  <p>Each release has its own checklist: QA sign-off, release notes, no open blockers, staging check and stakeholder approval. Mark each gate as done and the team sees the same progress.</p>
+
+  <h3>Know what ships next and what is late</h3>
+  <p>Upcoming releases in date order, with days remaining or overdue, readiness percent, open blockers and status. A late or blocked release is never shown as on track.</p>
+
+  <h2 id="faq">Frequently Asked Questions</h2>
+  <p class="faq-q">How is readiness calculated?</p>
+  <p class="faq-a">Readiness is the share of issues in the fix version that are in a Done status category, rounded down. The counts are Jira's own counters for that version. A release with no issues shows no percentage and no status.</p>
+
+  <p class="faq-q">What counts as an open blocker?</p>
+  <p class="faq-a">An unfinished issue in the release whose priority is named Blocker or Highest. If your site uses other priority names, the open blockers column shows 0.</p>
+
+  <p class="faq-q">What do On track, At risk and Off track mean?</p>
+  <p class="faq-a">They compare readiness with the thresholds of the project. By default a release is On track from 90 percent, At risk from 70 percent and Off track below that. You can change both values in the Readiness tab. A release that is overdue or has open blockers is never On track: it shows At risk, or Off track if its readiness is low. Readiness and Roadmap always show the same status.</p>
+
+  <p class="faq-q">Can I change the checklist items?</p>
+  <p class="faq-a">Not in this version. Every release starts with the same five gates: QA sign-off, release notes or docs, no open blocker issues, verified on staging and stakeholder approval. You mark each one as done or not done.</p>
+
+  <p class="faq-q">Who can change the thresholds and the checklist?</p>
+  <p class="faq-a">Anyone who can open the Release Planner page in the project. The values are shared by the whole project.</p>
+
+  <p class="faq-q">Does it work across several projects?</p>
+  <p class="faq-a">Each page shows the releases of one project. Open the app in each project you want to review.</p>
+
+  <p class="faq-q">Does the app change anything in Jira?</p>
+  <p class="faq-a">No. It only reads Jira. Thresholds and checklist state are kept in Forge storage, inside Atlassian.</p>
+
+  <p class="faq-q">How much does it cost?</p>
+  <p class="faq-a">It is free for up to 10 users. Above that it is paid per user through the Atlassian Marketplace, which shows the current price and the free trial.</p>
 
   <h2 id="permissions">Permissions and data</h2>
   <p>The app reads Jira data with the permissions of the person using it, and only:</p>
   <ul>
-    <li>Jira issues returned by your searches (summary, status, priority, assignee, labels, due dates, issue type)</li>
-    <li>JQL query results you run in the app</li>
-    <li>Jira project metadata (project key, name)</li>
-    <li>Current user identity (display name), used for the app UI</li>
-    <li>App configuration you save (for example saved queries, column layouts or per-project settings), stored in Atlassian Forge Storage (KVS)</li>
+    <li>Jira issues: issue key, status, priority, fix versions, project</li>
+    <li>The list of priorities in your Jira site</li>
+    <li>The project's releases (name, dates, released or archived state, and Jira's issue counts per release)</li>
+  </ul>
+  <p>It stores, in Atlassian Forge Storage:</p>
+  <ul>
+    <li>What you save in the app: checklist, status thresholds</li>
+    <li>A usage record per person (Atlassian account ID, action counts and dates), used for the in-app review prompt</li>
   </ul>
   <p>Everything runs on Atlassian Forge and no data leaves Atlassian. Details in the <a href="https://luisivarsunip.github.io/ivars-apps-legal/release-planner-roadmap-readiness-checklist/privacy-policy.html">privacy policy</a>.</p>
 
